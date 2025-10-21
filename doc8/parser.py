@@ -22,7 +22,7 @@ from docutils import utils
 import restructuredtext_lint as rl
 
 
-class ParsedFile(object):
+class ParsedFile():
     FALLBACK_ENCODING = "utf-8"
 
     def __init__(self, filename, encoding=None, default_extension=""):
