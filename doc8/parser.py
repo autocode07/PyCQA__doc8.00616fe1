@@ -74,17 +74,6 @@ class ParsedFile(object):
             self._doc = doc
         return self._doc
 
-    def _read(self):
-        if self._has_read:
-            return
-        with self._read_lock:
-            if not self._has_read:
-                with open(self.filename, "rb") as fh:
-                    self._lines = list(fh)
-                    fh.seek(0)
-                    self._raw_content = fh.read()
-                self._has_read = True
-
     def lines_iter(self, remove_trailing_newline=True):
         self._read()
         for line in self._lines:
@@ -116,12 +105,6 @@ class ParsedFile(object):
     def raw_contents(self):
         self._read()
         return self._raw_content
-
-    @property
-    def contents(self):
-        if self._content is None:
-            self._content = str(self.raw_contents, encoding=self.encoding)
-        return self._content
 
     def __str__(self):
         return "%s (%s, %s chars, %s lines)" % (
