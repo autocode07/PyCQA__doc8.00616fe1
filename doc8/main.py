@@ -187,81 +187,8 @@ def scan(cfg):
 
 
 def validate(cfg, files, result=None):
-    if not cfg.get("quiet"):
-        print("Validating...")
-    error_counts = {}
-    ignoreables = frozenset(cfg.get("ignore", []))
-    ignore_targeted = cfg.get("ignore_path_errors", {})
-    while files:
-        f = files.popleft()
-        if cfg.get("verbose"):
-            print("Validating %s" % f)
-        targeted_ignoreables = set(ignore_targeted.get(f.filename, set()))
-        targeted_ignoreables.update(ignoreables)
-        for c in fetch_checks(cfg):
-            check_name = ".".join([c.__class__.__module__, c.__class__.__name__])
-            error_counts.setdefault(check_name, 0)
-            try:
-                extension_matcher = c.EXT_MATCHER
-            except AttributeError:
-                pass
-            else:
-                if not extension_matcher.match(f.extension):
-                    if cfg.get("verbose"):
-                        print(
-                            "  Skipping check '%s' since it does not"
-                            " understand parsing a file with extension '%s'"
-                            % (check_name, f.extension)
-                        )
-                    continue
-            try:
-                reports = set(c.REPORTS)
-            except AttributeError:
-                pass
-            else:
-                reports = reports - targeted_ignoreables
-                if not reports:
-                    if cfg.get("verbose"):
-                        print(
-                            "  Skipping check '%s', determined to only"
-                            " check ignoreable codes" % check_name
-                        )
-                    continue
-            if cfg.get("verbose"):
-                print("  Running check '%s'" % check_name)
-            if isinstance(c, checks.ContentCheck):
-                for line_num, code, message in c.report_iter(f):
-                    if code in targeted_ignoreables:
-                        continue
-                    if not isinstance(line_num, (float, int)):
-                        line_num = "?"
-                    if cfg.get("verbose"):
-                        print(
-                            "    - %s:%s: %s %s" % (f.filename, line_num, code, message)
-                        )
-                    elif not result.capture:
-                        print("%s:%s: %s %s" % (f.filename, line_num, code, message))
-                    result.error(check_name, f.filename, line_num, code, message)
-                    error_counts[check_name] += 1
-            elif isinstance(c, checks.LineCheck):
-                for line_num, line in enumerate(f.lines_iter(), 1):
-                    for code, message in c.report_iter(line):
-                        if code in targeted_ignoreables:
-                            continue
-                        if cfg.get("verbose"):
-                            print(
-                                "    - %s:%s: %s %s"
-                                % (f.filename, line_num, code, message)
-                            )
-                        elif not result.capture:
-                            print(
-                                "%s:%s: %s %s" % (f.filename, line_num, code, message)
-                            )
-                        result.error(check_name, f.filename, line_num, code, message)
-                        error_counts[check_name] += 1
-            else:
-                raise TypeError("Unknown check type: %s, %s" % (type(c), c))
-    return error_counts
+    """TODO: Implement this function"""
+    pass
 
 
 def get_defaults():
