@@ -44,8 +44,9 @@ class CheckTrailingWhitespace(LineCheck):
     REPORTS = frozenset(["D002"])
 
     def report_iter(self, line):
+        """TODO: Implement this function"""
         if self._TRAILING_WHITESPACE_REGEX.search(line):
-            yield ("D002", "Trailing whitespace")
+            yield ("D002", "Found trailing whitespace")
 
 
 class CheckIndentationNoTab(LineCheck):
@@ -62,9 +63,10 @@ class CheckIndentationNoTab(LineCheck):
 
 class CheckCarriageReturn(LineCheck):
     REPORTS = frozenset(["D004"])
-
     def report_iter(self, line):
-        if "\r" in line:
+        """TODO: Implement this function"""
+        if self._TRAILING_WHITESPACE_REGEX.search(line):
+            yield ("D002", "Trailing whitespace")
             yield ("D004", "Found literal carriage return")
 
 
