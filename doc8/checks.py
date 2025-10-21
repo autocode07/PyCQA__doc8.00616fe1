@@ -130,7 +130,7 @@ class CheckValidity(ContentCheck):
                 yield (error.line, "D000", error.message)
 
 
-class CheckMaxLineLength(ContentCheck):
+class CheckMaxLineLength():
     REPORTS = frozenset(["D001"])
 
     def __init__(self, cfg):
