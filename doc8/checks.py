@@ -133,11 +133,6 @@ class CheckValidity(ContentCheck):
 class CheckMaxLineLength(ContentCheck):
     REPORTS = frozenset(["D001"])
 
-    def __init__(self, cfg):
-        super(CheckMaxLineLength, self).__init__(cfg)
-        self._max_line_length = self._cfg["max_line_length"]
-        self._allow_long_titles = self._cfg["allow_long_titles"]
-
     def _extract_node_lines(self, doc):
         def extract_lines(node, start_line):
             lines = [start_line]
