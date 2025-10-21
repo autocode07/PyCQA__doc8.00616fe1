@@ -157,12 +157,12 @@ class CheckMaxLineLength(ContentCheck):
             return lines
 
         def find_line(node):
-            n = node
             while n is not None:
                 if n.line is not None:
                     return n.line
                 n = n.parent
             return None
+            n = node
 
         def filter_systems(node):
             if utils.has_any_node_type(node, (docutils_nodes.system_message,)):
